@@ -1,77 +1,64 @@
-# Backend Web Development Portfolio
+# Backend Development Portfolio
 
+A course portfolio by Himanshu Sharma, featuring backend labs, theory modules, web experiments, and a Dockerized final project.
 
-Welcome to my backend development repository! This project serves as a comprehensive archive of my academic coursework, housing both theoretical concepts and hands-on practical lab experiments.
-
----
-## Student Information
+## Student
 
 | Detail | Information |
-|---|---|
-| **Author** | Himanshu Sharma |
-| **SAP ID** | 590014321 |
-| **Course** | Backend Web Development |
-| **Institution** | UPES Dehradun |
+| --- | --- |
+| Name | Himanshu Sharma |
+| Batch | 4 Core |
+| SAP ID | 590014321 |
+| Course | Backend Development (Lab + Theory + Docker Containerization) |
+| Repository | [HackieChan/BackendDevelopment](https://github.com/HackieChan/BackendDevelopment) |
+| Portfolio | [https://hackiechan.github.io/BackendDevelopment/](https://hackiechan.github.io/BackendDevelopment/) |
 
----
+## Portfolio site
 
-## Repository Structure
+The self-contained `index.html` is the GitHub Pages landing page. It includes category filters, live search, project links, and a Docker command preview.
 
-The repository is structured to maintain a clear separation between experimental laboratory work and conceptual classroom theory.
+## Backend Lab Experiments
 
-| Directory / File | Description |
-|---|---|
-| **[📂 Backend Lab](./Backend%20Lab)** | Contains practical lab assignments and full-stack implementations, updated through **Experiment 15B** and **Exam 01B**. |
-| **[📂 Backend Theory](./Backend%20Theory)** | Houses unit-wise theoretical coursework and lecture demonstrations from **Unit 1 to Unit 4**. |
-| **📄 index.html** | Entry page for my GitHub Pages coursework portfolio. |
-| **📄 .gitignore** | Standard configuration to prevent tracking of environment files, virtual environments, and `node_modules`. |
+| # | Experiment | Focus |
+| --- | --- | --- |
+| 1 | [Personal Portfolio Web Page](./Backend%20Lab/Experiment1/) | HTML5 semantic structure |
+| 2 | [CSS Styling & Advanced Layouts](./Backend%20Lab/Experiment2/) | External, internal, and inline CSS; selectors; Flexbox, Grid, animations |
+| 3 | [Form Elements & Responsive UI](./Backend%20Lab/Experiment3/) | HTML5 forms and CSS3 |
+| 4 | [Interactive Web Layouts](./Backend%20Lab/Experiment4/) | Responsive layouts with Bootstrap and Tailwind |
+| 5 | [JavaScript DOM & Event Scripting](./Backend%20Lab/Experiment5/) | JavaScript logic, DOM, and events |
+| 7 & 8 | [Dynamic Todo List Application](./Backend%20Lab/Experiment7%2C8/) | ES6, DOM manipulation, local state |
+| 12 | [Server-Side Rendering](./Backend%20Lab/Experiment12/) | Node.js, Express, EJS |
+| 12B | [Cookies & Sessions](./Backend%20Lab/Experiment12B/) | Express sessions, cookies, authentication flow |
+| 13 | [MongoDB & Mongoose](./Backend%20Lab/Experiment13/) | NoSQL integration, schemas, CRUD |
+| 15 | [Full-Stack Todo App](./Backend%20Lab/Experiment15/) | Python, Django MVT, ORM, SQLite |
+| 15B | [Advanced Django & REST API](./Backend%20Lab/Experiment15B/) | Serializers, views, static assets |
+| Exam 01B | [Eisenhower Matrix Priority Todo App](./Backend%20Lab/Exam01B/) | Four-quadrant prioritization with Express, EJS, and MongoDB |
 
----
+## Backend Theory
 
-## Lab Experiments Overview
+| Module | Topics |
+| --- | --- |
+| Theory Class 1 | [Backend Architecture & HTTP Fundamentals](./Backend%20Theory/Theory_class1/) |
+| Unit 1 | [Node.js, Express, Flask & FastAPI Routing](./Backend%20Theory/Unit1/) |
+| Unit 2 | [Data Validation & ORMs](./Backend%20Theory/Unit2/) — Pydantic, SQLAlchemy, Mongoose |
+| Unit 3 | [Custom Middleware & Request Pipelines](./Backend%20Theory/Unit3/) — Express and Django |
+| Unit 4 | [Docker & FastAPI Student API](./Backend%20Theory/unit4/) |
 
-| Directory | Focus Area & Implementation |
-|---|---|
-| **[Experiment 1](./Backend%20Lab/Experiment1)** | HTML5 & CSS3 Personal Portfolio Web Page |
-| **[Experiment 7 & 8](./Backend%20Lab/Experiment7,8)** | Modern ES6 JavaScript Interactive To-Do Application |
-| **[Experiment 12](./Backend%20Lab/Experiment12)** | Server-Side Rendering using Node.js, Express.js & EJS |
-| **[Experiment 12B](./Backend%20Lab/Experiment12B)** | State Management with Cookies & Sessions in Express.js |
-| **[Experiment 13](./Backend%20Lab/Experiment13)** | NoSQL Database Integration with MongoDB & Mongoose ODM |
-| **[Experiment 15](./Backend%20Lab/Experiment15)** | Full-Stack Task Management App built with Python Django |
-| **[Experiment 15B](./Backend%20Lab/Experiment15B)** | Advanced Django MVT Architecture, Student API & `uv` Package Management |
-| **[Exam 01B](./Backend%20Lab/Exam01B)** | Eisenhower Matrix Priority Task Manager (Express.js + EJS) |
+## Final Project
 
----
+- [FinalProject — Containerized Eisenhower Todo Matrix](./FinalProject/) — Python 3.11, Flask, Docker, Jinja2, and persistent JSON storage.
+- [ToDo_app](./ToDo_app/) — Flask application and Docker setup.
 
-## Classroom Theory Breakdown
+From the repository root, enter the FinalProject folder and build the image:
 
-| Unit | Core Concepts & Implementations |
-|---|---|
-| **[Theory Class 1](./Backend%20Theory/Theory_class1)** | Core Client-Server Architecture & HTTP Fundamentals |
-| **[Unit 1](./Backend%20Theory/Unit1)** | Web Frameworks (Express.js, Flask, FastAPI), Routing, Templating (EJS/Jinja2), Cookies & Sessions |
-| **[Unit 2](./Backend%20Theory/Unit2)** | Data Modeling & Validation (Pydantic), ORM (SQLAlchemy/SQLite), ODM (Mongoose), PostgreSQL JSONB & RESTful APIs |
-| **[Unit 3](./Backend%20Theory/Unit3)** | Production APIs in Express & Django, Custom Request Logging Middleware & Lifecycle Management |
-| **[Unit 4](./Backend%20Theory/unit4)** | Backend Containerization using Docker (`Dockerfile`, `.dockerignore`) with a FastAPI Student Service |
+```sh
+cd FinalProject
+docker build -t todo-app:v1 .
+docker run -d --name todo-app -p 8080:3000 -v "$(pwd)/docker-data:/app/data" todo-app:v1
+```
 
----
+The bind mount keeps task data in the host's `docker-data` directory.
 
-## Technologies Explored
+## Technologies
 
-This portfolio showcases hands-on experience in building scalable server-side systems using:
-
-*   **Node.js & Express.js** — Core runtime and frameworks for asynchronous JavaScript backend environments.
-*   **Python (FastAPI, Django & Flask)** — High-performance REST APIs, batteries-included MVT web apps, and lightweight WSGI services.
-*   **Databases (PostgreSQL, MongoDB & SQLite)** — Relational schemas, JSONB querying, SQLAlchemy ORM, and Mongoose ODM.
-*   **EJS & Jinja2** — Templating engines utilized for generating dynamic server-rendered HTML pages.
-*   **Docker & Git** — Containerized application deployment and version control management.
-
----
-
-## Local Setup
-
-To explore the code and run the experiments locally:
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/HackieChan/BackendDevelopment.git
-   cd BackendDevelopment
+Python · Flask · Django · FastAPI · Node.js · Express · EJS · MongoDB · PostgreSQL · SQLite · SQLAlchemy · Mongoose · Docker · Git · REST APIs
