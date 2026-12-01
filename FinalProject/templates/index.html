@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Eisenhower Todo Matrix - Himanshu Sharma</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 20px; }
+        .student-banner { background: #eef2ff; border-left: 5px solid #4f46e5; padding: 12px 15px; margin-bottom: 20px; border-radius: 4px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .box { padding: 15px; border-radius: 5px; min-height: 200px; }
+        .iu { background-color: #ffcccc; border: 2px solid red; }
+        .inu { background-color: #cce5ff; border: 2px solid blue; }
+        .niu { background-color: #ffffcc; border: 2px solid #e6b800; }
+        .ninu { background-color: #d9d9d9; border: 2px solid gray; }
+        .task-card { background: white; padding: 10px; margin-bottom: 10px; border-radius: 3px; box-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+        .completed { text-decoration: line-through; color: gray; }
+        form { margin-bottom: 20px; background: #f4f4f4; padding: 15px; border-radius: 5px; }
+        input, textarea, select, button { width: 100%; margin-bottom: 10px; padding: 8px; box-sizing: border-box; }
+        .action-row { display: flex; gap: 8px; margin-top: 6px; }
+        .action-row form { margin: 0; padding: 0; background: none; flex: 1; }
+        .update-btn { background: #0066cc; color: white; border: none; cursor: pointer; padding: 5px; margin: 0; }
+        .delete-btn { background: red; color: white; border: none; cursor: pointer; padding: 5px; margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Eisenhower Todo Matrix</h1>
+    <div class="student-banner">
+        <strong>Name:</strong> Himanshu Sharma &nbsp;|&nbsp;
+        <strong>Batch:</strong> 4 Core &nbsp;|&nbsp;
+        <strong>SAP ID:</strong> 590014321
+    </div>
+
+    <form action="/add" method="POST">
+        <h3>Add New Task</h3>
+        <input type="text" name="title" placeholder="Task Title" required>
+        <textarea name="description" placeholder="Task Description" required></textarea>
+        <select name="category" required>
+            <option value="Important & Urgent">Important & Urgent (Do First)</option>
+            <option value="Important & Not Urgent">Important & Not Urgent (Schedule)</option>
+            <option value="Not Important & Urgent">Not Important & Urgent (Delegate)</option>
+            <option value="Not Important & Not Urgent">Not Important & Not Urgent (Eliminate)</option>
+        </select>
+        <button type="submit" style="background: green; color: white; border: none; padding: 10px; cursor: pointer;">Add Task</button>
+    </form>
+
+    <div class="grid">
+        <div class="box iu">
+            <h3>Important & Urgent (Do First)</h3>
+            {% for task in iu_tasks %}
+            <div class="task-card">
+                <strong class="{{ 'completed' if task.completed else '' }}">{{ task.title }}</strong><br>
+                <small class="{{ 'completed' if task.completed else '' }}">{{ task.description }}</small><br>
+                <small style="color:gray;">{{ task.creationDate }}</small>
+                <div class="action-row">
+                    <form action="/update/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="update-btn">{{ 'Undo' if task.completed else 'Complete' }}</button>
+                    </form>
+                    <form action="/delete/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="box inu">
+            <h3>Important & Not Urgent (Schedule)</h3>
+            {% for task in inu_tasks %}
+            <div class="task-card">
+                <strong class="{{ 'completed' if task.completed else '' }}">{{ task.title }}</strong><br>
+                <small class="{{ 'completed' if task.completed else '' }}">{{ task.description }}</small><br>
+                <small style="color:gray;">{{ task.creationDate }}</small>
+                <div class="action-row">
+                    <form action="/update/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="update-btn">{{ 'Undo' if task.completed else 'Complete' }}</button>
+                    </form>
+                    <form action="/delete/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="box niu">
+            <h3>Not Important & Urgent (Delegate)</h3>
+            {% for task in niu_tasks %}
+            <div class="task-card">
+                <strong class="{{ 'completed' if task.completed else '' }}">{{ task.title }}</strong><br>
+                <small class="{{ 'completed' if task.completed else '' }}">{{ task.description }}</small><br>
+                <small style="color:gray;">{{ task.creationDate }}</small>
+                <div class="action-row">
+                    <form action="/update/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="update-btn">{{ 'Undo' if task.completed else 'Complete' }}</button>
+                    </form>
+                    <form action="/delete/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="box ninu">
+            <h3>Not Imp & Not Urgent (Eliminate)</h3>
+            {% for task in ninu_tasks %}
+            <div class="task-card">
+                <strong class="{{ 'completed' if task.completed else '' }}">{{ task.title }}</strong><br>
+                <small class="{{ 'completed' if task.completed else '' }}">{{ task.description }}</small><br>
+                <small style="color:gray;">{{ task.creationDate }}</small>
+                <div class="action-row">
+                    <form action="/update/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="update-btn">{{ 'Undo' if task.completed else 'Complete' }}</button>
+                    </form>
+                    <form action="/delete/{{ task['_id'] }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
